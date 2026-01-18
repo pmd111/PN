@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PN</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff}
+
+body{
+  background:linear-gradient(120deg,#020207,#0a0a18,#020207);
+  background-size:600% 600%;
+  animation:hiltaBg 22s linear infinite;
+}
+
+@keyframes hiltaBg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.andheraA,.andheraB{
+  position:fixed;
+  width:160vw;
+  height:160vw;
+  border-radius:50%;
+  filter:blur(200px);
+  opacity:.18;
+  animation:ghoomRe 28s linear infinite;
+}
+
+.andheraA{background:#b8325c;top:-60%;left:-60%}
+.andheraB{background:#4b4fd6;bottom:-60%;right:-60%;animation-delay:-14s}
+
+@keyframes ghoomRe{
+  0%{transform:translate(0,0)}
+  50%{transform:translate(22%,22%)}
+  100%{transform:translate(0,0)}
+}
+
+#shuruScene{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+}
+
+#pnBada{
+  font-size:140px;
+  font-weight:900;
+  letter-spacing:-12px;
+  background:linear-gradient(90deg,#b00610,#e50914,#ff3d2e,#e50914,#b00610);
+  background-size:300% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 0 30px rgba(229,9,20,.35),0 0 80px rgba(229,9,20,.25);
+  animation:chamakRe 1.6s ease-in-out forwards,doorJaRe 3.2s ease forwards;
+}
+
+@keyframes chamakRe{
+  from{background-position:0% 50%}
+  to{background-position:100% 50%}
+}
+
+@keyframes doorJaRe{
+  0%{transform:scale(.6) scaleY(1.1);opacity:0}
+  20%{opacity:1}
+  55%{transform:scale(1.05) scaleY(1.1)}
+  100%{transform:scale(18) scaleY(1.1);opacity:0}
+}
+
+.uparFix{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:56px;
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent);
+  z-index:10;
+}
+
+.naamPN{
+  color:#e50914;
+  font-weight:900;
+  font-size:22px;
+}
+
+.neecheLine{
+  font-size:12px;
+  opacity:.7;
+  margin-left:10px;
+}
+
+.scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .8s ease;
+}
+
+.scene.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.box{
+  max-width:720px;
+  padding:24px;
+  text-align:center;
+}
+
+.bigTxt{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  line-height:1.15;
+}
+
+.smallTxt{
+  margin-top:22px;
+  font-size:1.1rem;
+  opacity:.75;
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+}
+
+.dilArea{
+  margin-top:36px;
+  display:flex;
+  justify-content:center;
+}
+
+svg.asliDil{
+  width:90px;
+  filter:drop-shadow(0 0 25px rgba(229,9,20,.6));
+  animation:dhakDhak 1.4s ease-in-out infinite;
+}
+
+@keyframes dhakDhak{
+  0%{transform:scale(1)}
+  15%{transform:scale(1.12)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.08)}
+  70%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="andheraA"></div>
+<div class="andheraB"></div>
+<canvas id="kuchCanvas"></canvas>
+
+<div id="shuruScene"><div id="pnBada">PN</div></div>
+
+<div class="uparFix">
+  <div class="naamPN">PN</div>
+  <div class="neecheLine">Prateek + Neelam = Forever </div>
+</div>
+
+<div class="scene show">
+  <div class="box">
+    <div class="bigTxt">Hi Neelam.</div>
+    <div class="smallTxt">My bimbi, this is something I made just for you.</div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="box">
+    <div class="bigTxt">Today matters because you do.</div>
+    <div class="smallTxt">Your birthday reminds me how lucky I am to have you, bb.</div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="box">
+    <div class="bigTxt">I love you.</div>
+    <div class="smallTxt">
+      In a calm way.<br>
+      In a steady way.<br>
+      In a way that chooses you always.
+    </div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="box">
+    <div class="bigTxt">I am sorry I could not be with you today.</div>
+    <div class="smallTxt">
+      I really wish I was there with you bimbi.<br>
+      But even from here, you are always with me.
+    </div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="box">
+    <div class="bigTxt">I am always with you. 🧿</div>
+    <div class="smallTxt">
+      In your happiness.<br>
+      In your tough days.<br>
+      In everything you are, bb.
+    </div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="box">
+    <div class="bigTxt">Happy 24th Birthday, Neelam.</div>
+    <div class="smallTxt">
+      You mean the world to me, my bimbi.<br><br>
+      — Prateek
+    </div>
+    <div class="dilArea">
+      <svg class="asliDil" viewBox="0 0 512 512">
+        <path fill="#e50914"
+          d="M256 464s-32-32-64-64c-80-80-144-128-144-224
+             0-53 43-96 96-96 38 0 70 22 88 54
+             18-32 50-54 88-54 53 0 96 43 96 96
+             0 96-64 144-144 224-32 32-64 64-64 64z"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+setTimeout(()=>shuruScene.style.display="none",3200)
+
+let sabScene=document.querySelectorAll(".scene")
+let kahaTak=0
+
+function aage(){
+  if(kahaTak<sabScene.length-1){
+    sabScene[kahaTak].classList.remove("show")
+    kahaTak++
+    sabScene[kahaTak].classList.add("show")
+  }
+}
+
+addEventListener("click",aage)
+addEventListener("touchstart",aage)
+
+let can=document.getElementById("kuchCanvas")
+let pen=can.getContext("2d")
+can.width=innerWidth
+can.height=innerHeight
+
+let uddta=[...Array(120)].map(()=>({
+  x:Math.random()*can.width,
+  y:Math.random()*can.height,
+  r:Math.random()*1.3,
+  dx:Math.random()*0.25+0.08,
+  dy:Math.random()*0.25+0.08
+}))
+
+function ghoomta(){
+  pen.clearRect(0,0,can.width,can.height)
+  uddta.forEach(p=>{
+    p.x+=p.dx
+    p.y+=p.dy
+    if(p.x>can.width)p.x=0
+    if(p.y>can.height)p.y=0
+    pen.fillStyle="rgba(255,255,255,.14)"
+    pen.beginPath()
+    pen.arc(p.x,p.y,p.r,0,Math.PI*2)
+    pen.fill()
+  })
+  requestAnimationFrame(ghoomta)
+}
+
+ghoomta()
+
+onresize=()=>{
+  can.width=innerWidth
+  can.height=innerHeight
+}
+</script>
+
+</body>
+</html>
